@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enfurnish | Premium Handcrafted Sheesham Wood Furniture</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description"
+    content="Discover Enfurnish, the home of premium, handcrafted Solid Sheesham Wood furniture. Experience custom sizing, timeless artisanal designs, and factory-direct pricing.">
+  <meta name="keywords"
+    content="sheesham wood, solid wood furniture, coffee table, study table, dining chair, wooden bench, custom furniture, handmade furniture, luxury furniture">
+  <meta name="author" content="Enfurnish Woodcraft">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Enfurnish | Premium Handcrafted Sheesham Wood Furniture">
+  <meta property="og:description"
+    content="Discover Enfurnish, the home of premium, handcrafted Solid Sheesham Wood furniture. Experience custom sizing, timeless artisanal designs, and factory-direct pricing.">
+
+  <!-- Tailwind/CSS Link -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- GSAP Animation Core & ScrollTrigger CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header>
+    <div class="container navbar">
+      <a href="#" class="logo" id="nav-logo">
+        <i data-lucide="gem"></i>
+        <span>En</span>furnish
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="active" id="link-shop">Shop Catalog</a></li>
+        <li><a href="#" id="link-custom">Custom Requests</a></li>
+        <li><a href="#" id="link-admin">Admin Dashboard</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Theme Toggle -->
+        <button class="btn-icon" id="theme-toggle" aria-label="Toggle dark mode">
+          <i data-lucide="moon" id="theme-icon"></i>
+        </button>
+
+        <!-- Cart Trigger -->
+        <button class="btn-icon" id="cart-toggle" aria-label="Open shopping cart">
+          <i data-lucide="shopping-bag"></i>
+          <span class="badge-count" id="cart-badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Notification Container -->
+  <div class="notification-container" id="notification-container"></div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main>
+
+    <!-- PAGE 1: STOREFRONT & CATALOG (Active by default) -->
+    <div id="page-shop" class="page-section active">
+
+      <!-- Hero Banner -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="hero-tagline">100% Solid Seasoned Timber</span>
+            <h1>Artisanal Sheesham, Built for Generations</h1>
+            <p>Experience the warmth and character of genuine Indian Rosewood. Every Enfurnish piece is meticulously
+              dried, treated, and crafted by master artisans to deliver lifetime durability and unmatched elegance.</p>
+            <div style="display: flex; gap: 16px;" class="hero-cta-row">
+              <a href="#shop-grid-section" class="btn btn-primary">
+                Explore Catalog <i data-lucide="arrow-right"></i>
+              </a>
+              <a href="#" class="btn btn-secondary" id="hero-custom-btn">Custom Dimensions</a>
+            </div>
+          </div>
+          <div class="hero-image-container">
+            <div class="hero-slides-wrapper">
+              <img src="assets/images/product_3.jpg" alt="Premium Sheesham Wood Coffee Table Set" class="hero-slide active">
+              <img src="assets/images/product_10.jpg" alt="Luxurious Sheesham Wood 3-Seater Sofa Set" class="hero-slide">
+              <img src="assets/images/product_5.jpg" alt="Solid Sheesham Wood Study Writing Desk" class="hero-slide">
+              <img src="assets/images/product_11.jpg" alt="Royal Hand-Tufted Sheesham Wing Chair" class="hero-slide">
+            </div>
+            <!-- Slide Navigation Indicators -->
+            <div class="hero-slide-indicators">
+              <span class="indicator active" data-slide="0"></span>
+              <span class="indicator" data-slide="1"></span>
+              <span class="indicator" data-slide="2"></span>
+              <span class="indicator" data-slide="3"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Brand Features -->
+      <section class="features section-padding">
+        <div class="container features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="truck"></i></div>
+            <h3>Free Insured Shipping</h3>
+            <p>Complimentary white-glove delivery and assembly to your doorstep across India.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="rulers"></i></div>
+            <h3>Custom Sizing</h3>
+            <p>Get any piece customized to fit your exact floor plan and functional requirements.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+            <h3>10-Year Warranty</h3>
+            <p>Our Sheesham is chemically seasoned and kiln-dried to resist warping and borers.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="leaf"></i></div>
+            <h3>Sustainable Wood</h3>
+            <p>Sourced exclusively from certified government forestry farms ensuring ecological balance.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Immersive Sheesham Wood Processing Lifecycle (GSAP ScrollTrigger) -->
+      <section class="craftsmanship-showcase lifecycle-section" id="craftsmanship-section">
+        <!-- Glow lighting overlay layers for warm transition effects -->
+        <div class="lifecycle-glow glow-phase-1"></div>
+        <div class="lifecycle-glow glow-phase-2"></div>
+        <div class="lifecycle-glow glow-phase-3"></div>
+        <div class="lifecycle-glow glow-phase-4"></div>
+
+        <div class="container" style="position: relative; z-index: 5;">
+          <div class="lifecycle-grid">
+            <div class="lifecycle-text-wrapper">
+              <div class="lifecycle-header-intro">
+                <span class="hero-tagline">The Art of Woodcraft</span>
+                <h2>From Forest to Living Room</h2>
+                <p>Witness how raw Sheesham timber is transformed into a masterpiece of furniture through patience,
+                  precision, and decades of artisanal expertise.</p>
+              </div>
+
+              <!-- Progress Line and Dots -->
+              <div class="lifecycle-progress-indicator">
+                <div class="progress-line-bg">
+                  <div class="progress-line-fill" id="lifecycle-progress-fill"></div>
+                </div>
+                <div class="indicator-step active" data-phase="1">
+                  <span>01</span>
+                  <label>Sourcing</label>
+                </div>
+                <div class="indicator-step" data-phase="2">
+                  <span>02</span>
+                  <label>Seasoning</label>
+                </div>
+                <div class="indicator-step" data-phase="3">
+                  <span>03</span>
+                  <label>Planking</label>
+                </div>
+                <div class="indicator-step" data-phase="4">
+                  <span>04</span>
+                  <label>Crafting</label>
+                </div>
+              </div>
+
+              <!-- Narrative Text Blocks -->
+              <div class="lifecycle-story">
+                <!-- Phase 1 -->
+                <div class="lifecycle-phase active" data-phase="1">
+                  <span class="phase-num">01</span>
+                  <h3>Phase 1: Sustainable Timber Sourcing</h3>
+                  <p>We source mature, dense Sheesham (Indian Rosewood) trees exclusively from certified government forestry farms. Sourcing only mature timber ensures the perfect density, rich organic grain formations, and durability that form the foundation of our creations.</p>
+                </div>
+                <!-- Phase 2 -->
+                <div class="lifecycle-phase" data-phase="2">
+                  <span class="phase-num">02</span>
+                  <h3>Phase 2: Kiln Drying & Chemical Seasoning</h3>
+                  <p>Raw timber is sliced and placed in advanced seasoning chambers. Here, the wood is chemically treated and slowly kiln-dried over weeks to lower moisture levels to a precise 8% to 12%. This critical process prevents any future warping, cracks, or borer infestations.</p>
+                </div>
+                <!-- Phase 3 -->
+                <div class="lifecycle-phase" data-phase="3">
+                  <span class="phase-num">03</span>
+                  <h3>Phase 3: Timber Processing & Planking</h3>
+                  <p>The seasoned timber is cut into solid, uniform planks. Our master artisans hand-select planks with matching grain configurations and honey-toned luster. These premium planks are color-matched and arranged to create seamless, stunning tabletops and bench seats.</p>
+                </div>
+                <!-- Phase 4 -->
+                <div class="lifecycle-phase" data-phase="4">
+                  <span class="phase-num">04</span>
+                  <h3>Phase 4: Artisan Design & Chair Crafting</h3>
+                  <p>In the final phase, selected planks are shaped, mortise-and-tenon joined, and handcrafted into our signature furniture pieces, such as our premium chairs. The wood is hand-rubbed with organic lacquer, sealing the pores and revealing a warm, glowing finish built for generations.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sticky Visuals Frame -->
+            <div class="lifecycle-visual-wrapper">
+              <div class="lifecycle-visual-frame">
+                <!-- Phase 1: Logs -->
+                <div class="lifecycle-img-layer active" id="lifecycle-img-1">
+                  <img src="assets/images/phase1.jpg" alt="Sustainable Sheesham Logs Sourcing">
+                  <div class="visual-label">Sourcing raw logs</div>
+                </div>
+                <!-- Phase 2: Drying -->
+                <div class="lifecycle-img-layer" id="lifecycle-img-2">
+                  <img src="assets/images/phase2.jpg" alt="Kiln & Chemical Seasoning Process">
+                  <div class="heat-overlay"></div>
+                  <div class="steam-container">
+                    <div class="steam-wave wave-1"></div>
+                    <div class="steam-wave wave-2"></div>
+                    <div class="steam-wave wave-3"></div>
+                  </div>
+                  <div class="visual-label">Kiln Drying & Seasoning</div>
+                </div>
+                <!-- Phase 3: Planks -->
+                <div class="lifecycle-img-layer" id="lifecycle-img-3">
+                  <img src="assets/images/phase3.jpg" alt="Solid seasoned wood planks processing" class="final-planks-img">
+                  <!-- Individual planks for the transition -->
+                  <div class="plank-piece piece-plank-1">
+                    <img src="assets/images/phase3.jpg" alt="Plank Segment 1">
+                  </div>
+                  <div class="plank-piece piece-plank-2">
+                    <img src="assets/images/phase3.jpg" alt="Plank Segment 2">
+                  </div>
+                  <div class="plank-piece piece-plank-3">
+                    <img src="assets/images/phase3.jpg" alt="Plank Segment 3">
+                  </div>
+                  <div class="plank-piece piece-plank-4">
+                    <img src="assets/images/phase3.jpg" alt="Plank Segment 4">
+                  </div>
+                  <div class="visual-label">Processing into Planks</div>
+                </div>
+                <!-- Phase 4: Chair -->
+                <div class="lifecycle-img-layer" id="lifecycle-img-4">
+                  <img src="assets/images/phase4.jpg" alt="Finished Handcrafted Chair Product" class="final-chair-img">
+                  <!-- Assembly pieces for the chair -->
+                  <div class="chair-piece piece-back">
+                    <img src="assets/images/phase4.jpg" alt="Chair Backrest Part">
+                  </div>
+                  <div class="chair-piece piece-seat">
+                    <img src="assets/images/phase4.jpg" alt="Chair Seat Part">
+                  </div>
+                  <div class="chair-piece piece-legs-left">
+                    <img src="assets/images/phase4.jpg" alt="Chair Left Legs Part">
+                  </div>
+                  <div class="chair-piece piece-legs-right">
+                    <img src="assets/images/phase4.jpg" alt="Chair Right Legs Part">
+                  </div>
+                  <div class="visual-label">Finished Chair Crafting</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Catalog Section -->
+      <section class="section-padding" id="shop-grid-section">
+        <div class="container">
+
+          <div class="catalog-header">
+            <div class="catalog-title">
+              <h2>Signature Collection</h2>
+              <p>Explore our premium Sheesham creations, featuring natural grain highlights and durable matte finishes.
+              </p>
+            </div>
+
+            <!-- Filter & Search Controls -->
+            <div class="filters-bar">
+              <div class="category-tabs" id="category-tabs-container">
+                <span class="category-tab active" data-category="All">All Items</span>
+                <span class="category-tab" data-category="Tables">Tables</span>
+                <span class="category-tab" data-category="Seating">Seating</span>
+                <span class="category-tab" data-category="Benches">Benches</span>
+              </div>
+
+              <div class="search-sort-box">
+                <div class="search-input-wrapper">
+                  <i data-lucide="search"></i>
+                  <input type="text" placeholder="Search catalog..." class="search-input" id="catalog-search">
+                </div>
+                <select class="sort-select" id="catalog-sort">
+                  <option value="popularity">Popularity</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                  <option value="discount">Biggest Savings</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Catalog Products Grid -->
+          <div class="products-grid" id="products-grid-container">
+            <!-- Dynamically populated from JS -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- CUSTOMER REVIEWS & TESTIMONIALS SECTION -->
+      <section class="reviews-section section-padding" id="reviews-section-wrapper">
+        <div class="container">
+
+          <div class="catalog-title" style="margin-bottom: 50px;">
+            <span class="hero-tagline">Verified Customer Stories</span>
+            <h2>Words of Appreciation</h2>
+            <p>Read honest reviews from homeowners who upgraded their living spaces with Enfurnish Solid Sheesham
+              creations.</p>
+          </div>
+
+          <!-- Testimonial Grid -->
+          <div class="reviews-grid" id="reviews-grid-container">
+            <!-- Reviews populated dynamically from localStorage / mock list -->
+          </div>
+
+          <!-- Add Review Form -->
+          <div class="add-review-box">
+            <div class="review-box-header">
+              <h3>Share Your Feedback</h3>
+              <p>Purchased a piece from us? Help other homeowners by sharing your experience of our woodcraft quality,
+                finish, and service.</p>
+            </div>
+
+            <form id="add-review-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="rev-name">Your Full Name *</label>
+                  <input type="text" id="rev-name" class="form-input" required placeholder="e.g. Aditi Iyer">
+                </div>
+                <div class="form-group">
+                  <label for="rev-product">Product Purchased *</label>
+                  <select id="rev-product" class="form-select" required>
+                    <option value="" disabled selected>Select the item you bought</option>
+                    <!-- Dynamically populated -->
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Craftsmanship Rating *</label>
+                  <div class="star-rating-input" id="star-rating-input">
+                    <i data-lucide="star" class="star-input-btn" data-value="1"></i>
+                    <i data-lucide="star" class="star-input-btn" data-value="2"></i>
+                    <i data-lucide="star" class="star-input-btn" data-value="3"></i>
+                    <i data-lucide="star" class="star-input-btn" data-value="4"></i>
+                    <i data-lucide="star" class="star-input-btn active" data-value="5"></i>
+                    <input type="hidden" id="rev-rating" value="5">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="rev-location">Location / City *</label>
+                  <input type="text" id="rev-location" class="form-input" required placeholder="e.g. New Delhi, DL">
+                </div>
+                <div class="form-group">
+                  <label for="rev-date">Purchase Date *</label>
+                  <input type="date" id="rev-date" class="form-input" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="rev-text">Detailed Review Comments *</label>
+                <textarea id="rev-text" class="form-textarea" rows="3" required
+                  placeholder="Describe the wood texture, structural sturdiness, delivery packaging, and your overall experience..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="margin-top: 10px;">
+                Submit Testimonial <i data-lucide="message-square"></i>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PAGE 2: CUSTOM ORDER REQUEST (with Interactive 3D CSS Wireframe) -->
+    <div id="page-custom" class="page-section">
+      <section class="section-padding">
+        <div class="container">
+
+          <div class="custom-grid">
+
+            <div class="custom-form-card">
+              <h3>Start Your Custom Inquiry</h3>
+              <form id="custom-request-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="custom-name">Full Name *</label>
+                    <input type="text" id="custom-name" class="form-input" required placeholder="John Doe">
+                  </div>
+                  <div class="form-group">
+                    <label for="custom-email">Email Address *</label>
+                    <input type="email" id="custom-email" class="form-input" required placeholder="john@example.com">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="custom-phone">Phone Number *</label>
+                    <input type="tel" id="custom-phone" class="form-input" required placeholder="+91 98765 43210">
+                  </div>
+                  <div class="form-group">
+                    <label for="custom-product">Base Product Type *</label>
+                    <select id="custom-product" class="form-select" required>
+                      <option value="" disabled selected>Select a product type</option>
+                      <option value="Coffee Table">Coffee Table</option>
+                      <option value="Study Desk">Study Desk</option>
+                      <option value="Dining Chair">Dining Chair (Set)</option>
+                      <option value="Living Bench">Wooden Bench</option>
+                      <option value="Sofa Set">Sofa Set</option>
+                      <option value="Other">Other / Full Custom</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Custom dimension sliders instead of raw text inputs -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="custom-length">Length: <span id="val-length"
+                        style="color: var(--primary-dark); font-weight: 700;">45</span> inches</label>
+                    <input type="range" id="custom-length" min="12" max="100" value="45" class="form-slider"
+                      style="width: 100%; margin-top: 8px;">
+                  </div>
+                  <div class="form-group">
+                    <label for="custom-width">Width: <span id="val-width"
+                        style="color: var(--primary-dark); font-weight: 700;">30</span> inches</label>
+                    <input type="range" id="custom-width" min="12" max="80" value="30" class="form-slider"
+                      style="width: 100%; margin-top: 8px;">
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="custom-height">Height: <span id="val-height"
+                        style="color: var(--primary-dark); font-weight: 700;">18</span> inches</label>
+                    <input type="range" id="custom-height" min="12" max="60" value="18" class="form-slider"
+                      style="width: 100%; margin-top: 8px;">
+                  </div>
+                  <div class="form-group">
+                    <label for="custom-finish">Wood Finish Shade *</label>
+                    <select id="custom-finish" class="form-select" required>
+                      <option value="" disabled selected>Select a finish shade</option>
+                      <option value="Natural Matte">Natural Matte</option>
+                      <option value="Honey Glaze">Honey Glaze (Golden Warm)</option>
+                      <option value="Dark Walnut">Dark Walnut (Elegant Brown)</option>
+                      <option value="Mahogany">Mahogany (Reddish Brown)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="custom-details">Design & Customization Details</label>
+                  <textarea id="custom-details" class="form-textarea" rows="3"
+                    placeholder="Describe any special instructions, cushions, storage, or modifications..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                  Submit Specification <i data-lucide="send"></i>
+                </button>
+              </form>
+            </div>
+
+            <!-- CSS 3D floating visual preview -->
+            <div class="custom-preview-panel">
+              <span class="hero-tagline" style="margin-bottom: 20px;">Real-time Blueprint</span>
+              <h3 style="margin-bottom: 24px; font-family: var(--font-serif); text-align: center;">Interactive 3D Sizing
+                Preview</h3>
+
+              <div class="furniture-wireframe-container">
+                <!-- Outer 3D Rotator layer prevents GSAP Y-rotation from overriding static X-tilt -->
+                <div class="furniture-3d-rotator" id="furniture-3d-rotator">
+                  <div class="furniture-box-3d" id="furniture-3d-box">
+                    <div class="face front">Front</div>
+                    <div class="face back">Back</div>
+                    <div class="face left">Left</div>
+                    <div class="face right">Right</div>
+                    <div class="face top">Top</div>
+                    <div class="face bottom">Bottom</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="preview-metrics">
+                <div>Length: <span id="prev-l">45</span>"</div>
+                <div>Width: <span id="prev-w">30</span>"</div>
+                <div>Height: <span id="prev-h">18</span>"</div>
+              </div>
+
+              <p
+                style="font-size: 0.8rem; color: var(--text-muted); text-align: center; margin-top: 24px; line-height: 1.4;">
+                <i data-lucide="help-circle"
+                  style="width: 12px; height: 12px; display: inline; vertical-align: middle;"></i>
+                Drag form sliders on the left to see the dimensions scale dynamically. Hover over the box to pause
+                rotation.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 3: CHECKOUT FLOW -->
+    <div id="page-checkout" class="page-section">
+      <section class="section-padding">
+        <div class="container">
+
+          <div class="checkout-grid">
+            <!-- Checkout Form Card -->
+            <div class="checkout-card">
+              <h2>Secure Checkout</h2>
+              <form id="checkout-form">
+
+                <h3 style="font-size: 1.25rem; margin-bottom: 20px;">1. Shipping Details</h3>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="checkout-first-name">First Name *</label>
+                    <input type="text" id="checkout-first-name" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="checkout-last-name">Last Name *</label>
+                    <input type="text" id="checkout-last-name" class="form-input" required>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="checkout-email">Email Address *</label>
+                    <input type="email" id="checkout-email" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="checkout-phone">Phone Number *</label>
+                    <input type="tel" id="checkout-phone" class="form-input" required placeholder="+91 XXXXX XXXXX">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="checkout-address">Delivery Address *</label>
+                  <input type="text" id="checkout-address" class="form-input" required
+                    placeholder="Apartment, suite, unit, street address">
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="checkout-city">City *</label>
+                    <input type="text" id="checkout-city" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="checkout-state">State *</label>
+                    <input type="text" id="checkout-state" class="form-input" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="checkout-pincode">Pincode *</label>
+                    <input type="text" id="checkout-pincode" class="form-input" required pattern="[0-9]{6}">
+                  </div>
+                </div>
+
+                <h3 style="font-size: 1.25rem; margin: 30px 0 20px;">2. Payment Method</h3>
+                <div class="form-group">
+                  <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <label
+                      style="display: flex; align-items: center; gap: 10px; cursor: pointer; border: 1px solid var(--border); padding: 14px; border-radius: var(--radius-md);">
+                      <input type="radio" name="payment-method" value="cod" checked
+                        style="width: 18px; height: 18px; accent-color: var(--primary);">
+                      <div>
+                        <strong>Cash on Delivery (COD) / Pay on Delivery</strong>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Pay securely at your doorstep via
+                          Cash, UPI, or Card upon delivery.</div>
+                      </div>
+                    </label>
+                    <label
+                      style="display: flex; align-items: center; gap: 10px; cursor: pointer; border: 1px solid var(--border); padding: 14px; border-radius: var(--radius-md);">
+                      <input type="radio" name="payment-method" value="card"
+                        style="width: 18px; height: 18px; accent-color: var(--primary);">
+                      <div>
+                        <strong>Online Payment (UPI, Card, NetBanking)</strong>
+                        <div style="font-size: 0.8rem; color: var(--text-muted);">Simulated secure payment. Instant 2%
+                          discount on order value.</div>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 30px; height: 50px;">
+                  Place Order <i data-lucide="check-check"></i>
+                </button>
+              </form>
+            </div>
+
+            <!-- Order Summary Sidebar -->
+            <div class="order-summary-card">
+              <h3 style="font-size: 1.35rem; margin-bottom: 24px; font-family: var(--font-serif);">Order Summary</h3>
+
+              <div class="order-summary-items" id="checkout-items-list">
+                <!-- Loaded via JS -->
+              </div>
+
+              <div
+                style="border-top: 1px solid var(--border); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 0.95rem;">
+                <div class="checkout-item">
+                  <span class="checkout-item-name">Items Subtotal</span>
+                  <span id="checkout-subtotal">₹0</span>
+                </div>
+                <div class="checkout-item">
+                  <span class="checkout-item-name">Delivery & Assembly</span>
+                  <span style="color: var(--success); font-weight: 600;">FREE</span>
+                </div>
+                <div class="checkout-item">
+                  <span class="checkout-item-name">GST (18% Included)</span>
+                  <span id="checkout-gst">₹0</span>
+                </div>
+                <div class="checkout-item" id="checkout-online-discount-row" style="display: none;">
+                  <span class="checkout-item-name" style="color: var(--success);">Online Payment Discount (2%)</span>
+                  <span id="checkout-online-discount" style="color: var(--success); font-weight: 600;">-₹0</span>
+                </div>
+                <div class="checkout-item"
+                  style="border-top: 1px solid var(--border); padding-top: 16px; font-size: 1.25rem; font-weight: 700;">
+                  <span>Grand Total</span>
+                  <span id="checkout-grand-total">₹0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 4: ORDER SUCCESS SCREEN -->
+    <div id="page-success" class="page-section">
+      <section class="section-padding">
+        <div class="container">
+          <div class="success-card">
+            <div class="success-icon"><i data-lucide="smile"></i></div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Thank you for choosing Enfurnish. Your artisanal furniture is now scheduled for crafting. We have sent a
+              confirmation details invoice to your email.</p>
+
+            <div
+              style="background-color: var(--bg-accent); padding: 20px; border-radius: var(--radius-md); text-align: left; margin-bottom: 30px; border: 1px solid var(--border);">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: var(--text-muted); font-size: 0.9rem;">Order Reference:</span>
+                <strong id="success-order-id">#EF-98319</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: var(--text-muted); font-size: 0.9rem;">Estimated Delivery:</span>
+                <strong id="success-delivery-date">Within 10-14 business days</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-muted); font-size: 0.9rem;">Total Paid:</span>
+                <strong id="success-total-paid" style="color: var(--primary-dark);">₹0</strong>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="success-home-btn">Continue Shopping</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- PAGE 5: MERCHANT SALES / ADMIN DASHBOARD -->
+    <div id="page-admin" class="page-section">
+      <section class="section-padding">
+        <div class="container">
+
+          <div class="admin-header-row">
+            <div>
+              <h2 style="font-size: 2.25rem;">Merchant Sales Console</h2>
+              <p style="color: var(--text-muted);">Monitor sales, customize catalog, view inquiries, and manage pending
+                orders.</p>
+            </div>
+            <button class="btn btn-outline" id="admin-reset-btn">
+              <i data-lucide="refresh-cw"></i> Reset Demo Data
+            </button>
+          </div>
+
+          <!-- Sales Metric Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon"><i data-lucide="banknote"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Total Revenue</span>
+                <span class="stat-value" id="admin-stat-revenue">₹1,48,250</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i data-lucide="shopping-cart"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Total Orders</span>
+                <span class="stat-value" id="admin-stat-orders">14</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i data-lucide="users"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Bespoke Inquiries</span>
+                <span class="stat-value" id="admin-stat-inquiries">5</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon"><i data-lucide="trending-up"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Conversion Rate</span>
+                <span class="stat-value" id="admin-stat-conversion">3.8%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sales Visualization Charts -->
+          <div class="charts-grid">
+            <!-- Revenue Performance Chart (SVG) -->
+            <div class="chart-card">
+              <h3>Monthly Revenue Analytics (Simulated)</h3>
+              <div class="chart-svg-container">
+                <svg width="100%" height="100%" viewBox="0 0 600 220" style="overflow: visible;">
+                  <defs>
+                    <linearGradient id="chart-grad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.4" />
+                      <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.0" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Grid Lines -->
+                  <line x1="50" y1="20" x2="570" y2="20" stroke="var(--border)" stroke-dasharray="4" />
+                  <line x1="50" y1="70" x2="570" y2="70" stroke="var(--border)" stroke-dasharray="4" />
+                  <line x1="50" y1="120" x2="570" y2="120" stroke="var(--border)" stroke-dasharray="4" />
+                  <line x1="50" y1="170" x2="570" y2="170" stroke="var(--border)" stroke-dasharray="4" />
+                  <line x1="50" y1="190" x2="570" y2="190" stroke="var(--border)" />
+
+                  <!-- Y Axis Labels -->
+                  <text x="15" y="25" fill="var(--text-muted)" font-size="10" font-weight="600">₹2.0L</text>
+                  <text x="15" y="75" fill="var(--text-muted)" font-size="10" font-weight="600">₹1.5L</text>
+                  <text x="15" y="125" fill="var(--text-muted)" font-size="10" font-weight="600">₹1.0L</text>
+                  <text x="15" y="175" fill="var(--text-muted)" font-size="10" font-weight="600">₹0.5L</text>
+
+                  <!-- Data Area Gradient Fill -->
+                  <path d="M 50,190 L 50,160 L 136,130 L 222,150 L 308,90 L 394,110 L 480,50 L 570,30 L 570,190 Z"
+                    fill="url(#chart-grad)" />
+
+                  <!-- Data Line -->
+                  <path d="M 50,160 L 136,130 L 222,150 L 308,90 L 394,110 L 480,50 L 570,30" fill="none"
+                    stroke="var(--primary)" stroke-width="3" />
+
+                  <!-- Data Dots -->
+                  <circle cx="50" cy="160" r="5" fill="var(--bg-card)" stroke="var(--primary)" stroke-width="2" />
+                  <circle cx="136" cy="130" r="5" fill="var(--bg-card)" stroke="var(--primary)" stroke-width="2" />
+                  <circle cx="222" cy="150" r="5" fill="var(--bg-card)" stroke="var(--primary)" stroke-width="2" />
+                  <circle cx="308" cy="90" r="5" fill="var(--bg-card)" stroke="var(--primary)" stroke-width="2" />
+                  <circle cx="394" cy="110" r="5" fill="var(--bg-card)" stroke="var(--primary)" stroke-width="2" />
+                  <circle cx="480" cy="50" r="5" fill="var(--bg-card)" stroke="var(--primary)" stroke-width="2" />
+                  <circle cx="570" cy="30" r="5" fill="var(--bg-card)" stroke="var(--primary)" stroke-width="2" />
+
+                  <!-- X Axis Labels -->
+                  <text x="50" y="212" fill="var(--text-muted)" font-size="10" text-anchor="middle"
+                    font-weight="600">Nov</text>
+                  <text x="136" y="212" fill="var(--text-muted)" font-size="10" text-anchor="middle"
+                    font-weight="600">Dec</text>
+                  <text x="222" y="212" fill="var(--text-muted)" font-size="10" text-anchor="middle"
+                    font-weight="600">Jan</text>
+                  <text x="308" y="212" fill="var(--text-muted)" font-size="10" text-anchor="middle"
+                    font-weight="600">Feb</text>
+                  <text x="394" y="212" fill="var(--text-muted)" font-size="10" text-anchor="middle"
+                    font-weight="600">Mar</text>
+                  <text x="480" y="212" fill="var(--text-muted)" font-size="10" text-anchor="middle"
+                    font-weight="600">Apr</text>
+                  <text x="570" y="212" fill="var(--text-muted)" font-size="10" text-anchor="middle"
+                    font-weight="600">May</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Category Distribution Donut Chart (SVG) -->
+            <div class="chart-card">
+              <h3>Sales Share by Category</h3>
+              <div class="chart-svg-container">
+                <svg width="100%" height="100%" viewBox="0 0 200 200">
+                  <circle cx="100" cy="100" r="45" fill="none" stroke="var(--primary)" stroke-width="16"
+                    stroke-dasharray="127.2 282.7" stroke-dashoffset="0" />
+                  <circle cx="100" cy="100" r="45" fill="none" stroke="var(--primary-dark)" stroke-width="16"
+                    stroke-dasharray="98.9 282.7" stroke-dashoffset="-127.2" />
+                  <circle cx="100" cy="100" r="45" fill="none" stroke="var(--text-muted)" stroke-width="16"
+                    stroke-dasharray="56.5 282.7" stroke-dashoffset="-226.1" />
+                  <circle cx="100" cy="100" r="30" fill="var(--bg-card)" />
+
+                  <text x="100" y="96" text-anchor="middle" font-size="12" font-weight="700"
+                    fill="var(--text)">Tables</text>
+                  <text x="100" y="112" text-anchor="middle" font-size="10" font-weight="600"
+                    fill="var(--primary)">45%</text>
+                </svg>
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; margin-left: 20px;">
+                  <div style="display: flex; align-items: center; gap: 8px;"><span
+                      style="display: inline-block; width: 12px; height: 12px; background-color: var(--primary); border-radius: 3px;"></span>
+                    Tables (45%)</div>
+                  <div style="display: flex; align-items: center; gap: 8px;"><span
+                      style="display: inline-block; width: 12px; height: 12px; background-color: var(--primary-dark); border-radius: 3px;"></span>
+                    Seating (35%)</div>
+                  <div style="display: flex; align-items: center; gap: 8px;"><span
+                      style="display: inline-block; width: 12px; height: 12px; background-color: var(--text-muted); border-radius: 3px;"></span>
+                    Benches (20%)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Console Views Navigation tabs -->
+          <div class="dashboard-tabs">
+            <span class="dashboard-tab active" data-view="admin-orders">Active Orders</span>
+            <span class="dashboard-tab" data-view="admin-inquiries">Custom Sizing Requests</span>
+            <span class="dashboard-tab" data-view="admin-inventory">Manage Catalog</span>
+          </div>
+
+          <!-- View 1: Active Orders List -->
+          <div class="dashboard-view active" id="view-admin-orders">
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer Name</th>
+                    <th>Date</th>
+                    <th>Products</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- View 2: Custom Inquiries List -->
+          <div class="dashboard-view" id="view-admin-inquiries">
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Customer Info</th>
+                    <th>Base Design</th>
+                    <th>Custom Dimensions</th>
+                    <th>Selected Finish</th>
+                    <th>Specific Requests</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-inquiries-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- View 3: Manage Catalog -->
+          <div class="dashboard-view" id="view-admin-inventory">
+            <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+              <button class="btn btn-primary" id="admin-add-product-btn">
+                <i data-lucide="plus"></i> Add New Product
+              </button>
+            </div>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Product Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Original Price</th>
+                    <th>Rating</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-inventory-tbody">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- CART SIDE DRAWER -->
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Shopping Cart</h3>
+      <button class="btn-icon" id="cart-close" aria-label="Close cart">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <div class="cart-items" id="cart-items-container">
+      <!-- Populated via JS -->
+    </div>
+
+    <div class="cart-footer" id="cart-footer-box">
+      <div class="cart-summary-row">
+        <span>Cart Subtotal</span>
+        <span id="cart-subtotal-price">₹0</span>
+      </div>
+      <div class="cart-summary-row" style="font-size: 0.85rem; color: var(--text-muted);">
+        <span>Shipping & Assembly</span>
+        <span style="color: var(--success); font-weight: 600;">FREE</span>
+      </div>
+      <div class="cart-summary-total">
+        <span>Total (GST Incl.)</span>
+        <span id="cart-total-price">₹0</span>
+      </div>
+      <button class="btn btn-primary" id="cart-checkout-btn" style="width: 100%; margin-top: 20px;">
+        Proceed to Checkout <i data-lucide="credit-card"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-backdrop" id="product-modal-backdrop"></div>
+  <div class="product-modal" id="product-detail-modal">
+    <button class="modal-close-btn" id="modal-close" aria-label="Close details">
+      <i data-lucide="x"></i>
+    </button>
+
+    <div class="modal-grid">
+      <div class="modal-image-panel">
+        <img id="modal-img" src="" alt="Detailed product image">
+      </div>
+
+      <div class="modal-info-panel">
+        <span class="modal-category" id="modal-cat">Tables</span>
+        <h2 class="modal-title" id="modal-title">Solid Sheesham Wood Table</h2>
+
+        <div class="modal-rating-row">
+          <div class="product-rating">
+            <i data-lucide="star" fill="currentColor"></i>
+            <strong id="modal-rating-val">4.5</strong>
+          </div>
+          <span id="modal-reviews-count" style="font-size: 0.9rem; color: var(--text-muted);">(112 customer
+            reviews)</span>
+        </div>
+
+        <div class="modal-price-row">
+          <span class="modal-price current-price" id="modal-price-val">₹6,195</span>
+          <span class="original-price" id="modal-orig-price-val">₹16,183</span>
+          <span class="discount-text" id="modal-discount-val">62% OFF</span>
+        </div>
+
+        <p class="modal-desc" id="modal-desc">
+          Premium grade seasoned wood, dried carefully to prevent warp...
+        </p>
+
+        <div class="modal-specifications">
+          <h4 style="font-size: 0.85rem; text-transform: uppercase; margin-bottom: 12px; letter-spacing: 0.5px;">Product
+            Specifications</h4>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <span class="spec-label">Material</span>
+              <span class="spec-value" id="modal-spec-wood">Solid Sheesham Wood</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Dimensions</span>
+              <span class="spec-value" id="modal-spec-dim">36 x 24 x 18 inches</span>
+            </div>
+            <div class="spec-item" style="margin-top: 8px;">
+              <span class="spec-label">Assembly</span>
+              <span class="spec-value" id="modal-spec-assembly">Minimal Assembly Required</span>
+            </div>
+            <div class="spec-item" style="margin-top: 8px;">
+              <span class="spec-label">Availability</span>
+              <span class="spec-value" style="color: var(--success); font-weight: 600;">In Stock (Factory Direct)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <div class="modal-qty-selector">
+            <button class="modal-qty-btn" id="modal-qty-minus"><i data-lucide="minus"></i></button>
+            <span class="modal-qty-val" id="modal-qty-count">1</span>
+            <button class="modal-qty-btn" id="modal-qty-plus"><i data-lucide="plus"></i></button>
+          </div>
+
+          <button class="btn btn-primary" id="modal-add-to-cart" style="flex-grow: 1;">
+            Add to Shopping Cart <i data-lucide="shopping-cart"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PRODUCT EDITOR MODAL -->
+  <div class="product-editor-modal" id="admin-product-editor">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+      <h3 style="font-size: 1.35rem;" id="editor-modal-title">Add New Product</h3>
+      <button class="btn-icon" id="editor-close" style="width: 32px; height: 32px;"><i data-lucide="x"></i></button>
+    </div>
+
+    <form id="product-editor-form">
+      <input type="hidden" id="editor-product-index">
+
+      <div class="form-group">
+        <label for="editor-name">Product Display Name *</label>
+        <input type="text" id="editor-name" class="form-input" required placeholder="e.g. Sheesham Side Table">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editor-category">Category *</label>
+          <select id="editor-category" class="form-select" required>
+            <option value="Tables">Tables</option>
+            <option value="Seating">Seating</option>
+            <option value="Benches">Benches</option>
+            <option value="Decor">Decor</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editor-price">Price (₹) *</label>
+          <input type="number" id="editor-price" class="form-input" required min="100">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editor-orig-price">Original Price (₹)</label>
+          <input type="number" id="editor-orig-price" class="form-input" min="100">
+        </div>
+        <div class="form-group">
+          <label for="editor-image">Product Image File</label>
+          <select id="editor-image" class="form-select">
+            <option value="assets/images/product_1.jpg">Product 1 Image (Centre Table)</option>
+            <option value="assets/images/product_2.jpg">Product 2 Image (Center Table)</option>
+            <option value="assets/images/product_3.jpg">Product 3 Image (Coffee Table & Stools)</option>
+            <option value="assets/images/product_4.jpg">Product 4 Image (Upholstered Chair)</option>
+            <option value="assets/images/product_5.jpg">Product 5 Image (Study Table)</option>
+            <option value="assets/images/product_6.jpg">Product 6 Image (2-Seater Bench)</option>
+            <option value="assets/images/product_7.jpg">Product 7 Image (3-Seater Bench)</option>
+            <option value="assets/images/product_8.jpg">Product 8 Image (Accent Chair Set)</option>
+            <option value="assets/images/product_9.jpg">Product 9 Image (Cushioned Bench)</option>
+            <option value="assets/images/product_10.jpg">Product 10 Image (Sofa Set)</option>
+            <option value="assets/images/product_11.jpg">Product 11 Image (High Back Wing Chair)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="editor-wood">Material / Wood Type *</label>
+          <input type="text" id="editor-wood" class="form-input" required value="Solid Sheesham Wood">
+        </div>
+        <div class="form-group">
+          <label for="editor-dimensions">Dimensions *</label>
+          <input type="text" id="editor-dimensions" class="form-input" required placeholder="e.g. 36 x 24 x 18 inches">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="editor-desc">Product Description</label>
+        <textarea id="editor-desc" class="form-textarea" rows="3" required
+          placeholder="Describe the item craftsmanship, wood seasoning status, or features..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">
+        Save Product Configuration <i data-lucide="check"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <h3>Enfurnish Woodcraft</h3>
+        <p>Premium manufacturer-direct Solid Sheesham Wood furniture. Handcrafted by seasoned artisans in India,
+          delivering unmatched quality directly to your living space.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Collection</h4>
+        <ul class="footer-links">
+          <li><a href="#" data-category-link="Tables">Coffee Tables</a></li>
+          <li><a href="#" data-category-link="Tables">Study Desks</a></li>
+          <li><a href="#" data-category-link="Seating">Dining Chairs</a></li>
+          <li><a href="#" data-category-link="Benches">Wooden Benches</a></li>
+          <li><a href="#" data-category-link="Seating">Sofa Sets & Loungers</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services & Policies</h4>
+        <ul class="footer-links">
+          <li><a href="#" class="footer-link-custom-trigger">Custom Furniture Inquiries</a></li>
+          <li><a href="#">Kiln Seasoning Process</a></li>
+          <li><a href="#">10-Year Anti-Borer Warranty</a></li>
+          <li><a href="#">Shipping & Returns Policy</a></li>
+          <li><a href="#">Care & Maintenance Guide</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Stay Updated</h4>
+        <p class="footer-newsletter">Join our newsletter to receive styling inspiration, furniture care guides, and
+          exclusive access to new wood arrivals.</p>
+        <form class="newsletter-form" id="newsletter-form">
+          <input type="email" placeholder="Your Email" class="newsletter-input" required aria-label="Email Address">
+          <button type="submit" class="btn btn-primary" style="padding: 10px 16px;"><i data-lucide="mail"></i></button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Enfurnish Furniture Pvt. Ltd. All rights reserved.</p>
+      <div style="display: flex; gap: 24px;">
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide SVG Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Core E-commerce Logic -->
+  <script src="app.js"></script>
+</body>
+
+</html>
