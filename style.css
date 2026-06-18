@@ -652,13 +652,11 @@ body.dark-mode .lifecycle-glow.glow-phase-4 {
   width: 100%;
   opacity: 0;
   pointer-events: none;
-  transform: translateX(-30px);
 }
 
 .lifecycle-phase.active {
   opacity: 1;
   pointer-events: auto;
-  transform: translateX(0);
   position: relative;
 }
 
@@ -686,7 +684,6 @@ body.dark-mode .lifecycle-glow.glow-phase-4 {
   font-size: 1.05rem;
 }
 
-/* Visual Container Frame */
 /* Visual Container Frame */
 .lifecycle-visual-wrapper {
   display: flex;

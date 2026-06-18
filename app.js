@@ -1552,8 +1552,6 @@ function initGSAPAnimations() {
     // Set starting states
     gsap.set(".lifecycle-phase", { opacity: 0 });
     gsap.set(".lifecycle-phase[data-phase='1']", { opacity: 1 });
-    gsap.set(".lifecycle-phase > *", { opacity: 0, x: -40 });
-    gsap.set(".lifecycle-phase[data-phase='1'] > *", { opacity: 1, x: 0 });
     
     gsap.set(".lifecycle-glow", { opacity: 0 });
     gsap.set(".glow-phase-1", { opacity: 1 });
@@ -1618,86 +1616,76 @@ function initGSAPAnimations() {
 
     // STEP 1 -> STEP 2 (Logs to Kiln Seasoning/Drying)
     lifecycleTl
-      // Outgoing: Phase 1 text slides right/fades out
-      .to(".lifecycle-phase[data-phase='1'] > *", { opacity: 0, x: 40, stagger: 0.05, duration: 0.8 })
-      .set(".lifecycle-phase[data-phase='1']", { opacity: 0 })
+      // Outgoing: Phase 1 text fades out
+      .to(".lifecycle-phase[data-phase='1']", { opacity: 0, duration: 0.8 })
       
-      // Ambient glow transition
+      // Ambient glow + progress transition (parallel)
       .to(".glow-phase-1", { opacity: 0, duration: 1.0 }, "<")
       .to(".glow-phase-2", { opacity: 1, duration: 1.0 }, "<")
-      
-      // Progress line fill
       .to("#lifecycle-progress-fill", { width: "33.3%", duration: 1.0 }, "<")
       
-      // Visual transition: Fade out logs 1, Zoom/Fade in kiln logs 2
+      // Visual: crossfade img-1 out, img-2 in
       .to("#lifecycle-img-1", { opacity: 0, duration: 0.8 }, "<")
       .to("#lifecycle-img-1 img", { scale: 1.06, duration: 1.0 }, "<")
-      .set("#lifecycle-img-2", { opacity: 1, zIndex: 2 }, "<")
-      .to("#lifecycle-img-2 img", { scale: 1.0, duration: 1.4 }, "<")
-      .to("#lifecycle-img-2 .heat-overlay", { opacity: 1, duration: 1.2 }, "<")
-      .to("#lifecycle-img-2 .steam-container", { opacity: 1, duration: 1.2 }, "<")
+      .to("#lifecycle-img-2", { opacity: 1, zIndex: 2, duration: 0.8 }, "<")
+      .to("#lifecycle-img-2 img", { scale: 1.0, duration: 1.2 }, "<")
+      .to("#lifecycle-img-2 .heat-overlay", { opacity: 1, duration: 1.0 }, "<+0.3")
+      .to("#lifecycle-img-2 .steam-container", { opacity: 1, duration: 1.0 }, "<")
       
-      // Incoming: Phase 2 text fades in from left
-      .set(".lifecycle-phase[data-phase='2']", { opacity: 1 })
-      .to(".lifecycle-phase[data-phase='2'] > *", { opacity: 1, x: 0, stagger: 0.12, duration: 0.8 })
+      // Incoming: Phase 2 text fades in
+      .to(".lifecycle-phase[data-phase='2']", { opacity: 1, duration: 0.8 })
       
       // Hold Stage 2
       .to({}, { duration: 0.8 })
 
       // STEP 2 -> STEP 3 (Seasoned Logs sliced into Planks)
-      .to(".lifecycle-phase[data-phase='2'] > *", { opacity: 0, x: 40, stagger: 0.05, duration: 0.8 })
-      .set(".lifecycle-phase[data-phase='2']", { opacity: 0 })
+      .to(".lifecycle-phase[data-phase='2']", { opacity: 0, duration: 0.8 })
       
       .to(".glow-phase-2", { opacity: 0, duration: 1.0 }, "<")
       .to(".glow-phase-3", { opacity: 1, duration: 1.0 }, "<")
-      
       .to("#lifecycle-progress-fill", { width: "66.6%", duration: 1.0 }, "<")
       
-      // Visual transition: Slide out kiln logs, slide in plank slices
+      // Visual: fade out kiln, bring in plank slices
       .to("#lifecycle-img-2", { opacity: 0, duration: 0.8 }, "<")
-      .set("#lifecycle-img-3", { opacity: 1, zIndex: 3 }, "<")
-      .to("#lifecycle-img-3 .piece-plank-1", { yPercent: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, "<")
-      .to("#lifecycle-img-3 .piece-plank-2", { yPercent: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, "<+0.1")
-      .to("#lifecycle-img-3 .piece-plank-3", { yPercent: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, "<")
-      .to("#lifecycle-img-3 .piece-plank-4", { yPercent: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, "<+0.1")
+      .to("#lifecycle-img-3", { opacity: 1, zIndex: 3, duration: 0.1 }, "<")
+      .to("#lifecycle-img-3 .piece-plank-1", { yPercent: 0, opacity: 1, duration: 1.0, ease: "power2.out" }, "<")
+      .to("#lifecycle-img-3 .piece-plank-2", { yPercent: 0, opacity: 1, duration: 1.0, ease: "power2.out" }, "<+0.08")
+      .to("#lifecycle-img-3 .piece-plank-3", { yPercent: 0, opacity: 1, duration: 1.0, ease: "power2.out" }, "<-0.08")
+      .to("#lifecycle-img-3 .piece-plank-4", { yPercent: 0, opacity: 1, duration: 1.0, ease: "power2.out" }, "<+0.08")
       
-      // Final merge of plank pieces into solid image
-      .to("#lifecycle-img-3 .final-planks-img", { opacity: 1, duration: 0.3 })
-      .set("#lifecycle-img-3 .plank-piece", { opacity: 0 })
+      // Merge plank pieces into solid planks image
+      .to("#lifecycle-img-3 .final-planks-img", { opacity: 1, duration: 0.4 })
+      .to("#lifecycle-img-3 .plank-piece", { opacity: 0, duration: 0.1 })
       
       // Incoming: Phase 3 text
-      .set(".lifecycle-phase[data-phase='3']", { opacity: 1 })
-      .to(".lifecycle-phase[data-phase='3'] > *", { opacity: 1, x: 0, stagger: 0.12, duration: 0.8 })
+      .to(".lifecycle-phase[data-phase='3']", { opacity: 1, duration: 0.8 })
       
       // Hold Stage 3
       .to({}, { duration: 0.8 })
 
       // STEP 3 -> STEP 4 (Planks assembled into Chair)
-      .to(".lifecycle-phase[data-phase='3'] > *", { opacity: 0, x: 40, stagger: 0.05, duration: 0.8 })
-      .set(".lifecycle-phase[data-phase='3']", { opacity: 0 })
+      .to(".lifecycle-phase[data-phase='3']", { opacity: 0, duration: 0.8 })
       
       .to(".glow-phase-3", { opacity: 0, duration: 1.0 }, "<")
       .to(".glow-phase-4", { opacity: 1, duration: 1.0 }, "<")
-      
       .to("#lifecycle-progress-fill", { width: "100%", duration: 1.0 }, "<")
       
-      // Visual transition: Fade/dissolve planks, fly in chair pieces
+      // Visual: dissolve planks, fly in chair pieces
       .to("#lifecycle-img-3", { opacity: 0, duration: 0.8 }, "<")
-      .set("#lifecycle-img-4", { opacity: 1, zIndex: 4 }, "<")
+      .to("#lifecycle-img-4", { opacity: 1, zIndex: 4, duration: 0.1 }, "<")
       
-      // Chair pieces fly together from different directions
-      .to("#lifecycle-img-4 .piece-back", { yPercent: 0, opacity: 1, duration: 1.3, ease: "back.out(0.8)" }, "<")
-      .to("#lifecycle-img-4 .piece-legs-left", { xPercent: 0, yPercent: 0, opacity: 1, duration: 1.3, ease: "back.out(0.8)" }, "<")
-      .to("#lifecycle-img-4 .piece-legs-right", { xPercent: 0, yPercent: 0, opacity: 1, duration: 1.3, ease: "back.out(0.8)" }, "<")
-      .to("#lifecycle-img-4 .piece-seat", { scale: 1.0, opacity: 1, duration: 1.1, ease: "power2.out" }, "<+0.15")
+      // Chair pieces fly together
+      .to("#lifecycle-img-4 .piece-back", { yPercent: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, "<")
+      .to("#lifecycle-img-4 .piece-legs-left", { xPercent: 0, yPercent: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, "<")
+      .to("#lifecycle-img-4 .piece-legs-right", { xPercent: 0, yPercent: 0, opacity: 1, duration: 1.2, ease: "power2.out" }, "<")
+      .to("#lifecycle-img-4 .piece-seat", { scale: 1.0, opacity: 1, duration: 1.0, ease: "power2.out" }, "<+0.1")
       
-      // Final merge of chair parts into solid chair image
-      .to("#lifecycle-img-4 .final-chair-img", { opacity: 1, duration: 0.3 })
-      .set("#lifecycle-img-4 .chair-piece", { opacity: 0 })
+      // Merge chair parts into solid image
+      .to("#lifecycle-img-4 .final-chair-img", { opacity: 1, duration: 0.4 })
+      .to("#lifecycle-img-4 .chair-piece", { opacity: 0, duration: 0.1 })
       
       // Incoming: Phase 4 text
-      .set(".lifecycle-phase[data-phase='4']", { opacity: 1 })
-      .to(".lifecycle-phase[data-phase='4'] > *", { opacity: 1, x: 0, stagger: 0.12, duration: 0.8 })
+      .to(".lifecycle-phase[data-phase='4']", { opacity: 1, duration: 0.8 })
       
       // Hold Stage 4
       .to({}, { duration: 1.0 });
